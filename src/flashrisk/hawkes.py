@@ -255,6 +255,20 @@ def fit(t, d=None, end=None, start_beta=(1.0,), dims=None, beta_bounds=(1e-6, 1e
     return Hawkes(mu.copy(), np.ascontiguousarray(alpha[:, :, order]), beta[order].copy())
 
 
+def activity_time(t, end, width) -> np.ndarray:
+    """Stretch time so that every `width` seconds holds events at the same average pace.
+
+    A burst of trading looks like self-excitation even when no order reacts to another.
+    In activity time the changing pace is gone, so a Hawkes fit only sees reactions that
+    are faster than `width`. Slower reactions are removed too, which makes the resulting
+    branching ratio a lower bound.
+    """
+    edges = np.append(np.arange(0, end, width), end)
+    count = np.histogram(t, edges)[0]
+    clock = np.concatenate([[0], np.cumsum(count)]) * (end / max(count.sum(), 1))
+    return np.interp(t, edges, clock)
+
+
 def poisson_loglik(t, d=None, end=None) -> float:
     """Log-likelihood of the best constant-rate model, the natural benchmark."""
     t, d = _events(t, d)

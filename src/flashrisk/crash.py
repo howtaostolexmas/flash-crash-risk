@@ -9,6 +9,7 @@ the next ones more dangerous.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -103,6 +104,26 @@ class CrashModel:
     up: np.ndarray
     poisson: np.ndarray  # constant jump rates per minute, down and up
     sd: float
+
+    def save(self, path: str | Path, points: int = 2001) -> None:
+        """Store a small copy. Shock samples are replaced by their quantiles."""
+        q = (np.arange(points) + 0.5) / points
+        np.savez_compressed(
+            path, season=self.vol.season, weights=self.vol.weights, floor=self.vol.floor,
+            mu=self.hawkes.mu, alpha=self.hawkes.alpha, beta=self.hawkes.beta, core=self.core,
+            threshold=self.threshold, poisson=self.poisson, sd=self.sd,
+            **{k: np.quantile(getattr(self, k), q) for k in ("calm", "down", "up")},
+        )  # fmt: skip
+
+    @classmethod
+    def load(cls, path: str | Path) -> CrashModel:
+        with np.load(path) as f:
+            p = {k: f[k] for k in f.files}
+        return cls(
+            Volatility(p["season"], p["weights"], float(p["floor"])),
+            Hawkes(p["mu"], p["alpha"], p["beta"]), float(p["core"]), float(p["threshold"]),
+            p["calm"], p["down"], p["up"], p["poisson"], float(p["sd"]),
+        )  # fmt: skip
 
     def jumps(self, r: pd.Series) -> tuple[np.ndarray, np.ndarray]:
         """Times in minutes since the start of r, and types, of every jump."""

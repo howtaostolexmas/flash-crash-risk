@@ -153,13 +153,14 @@ def run(symbol: str, rehearse: bool) -> None:
             "minutes_lost_to_bad_depth": float(1 - test.sum() / in_test.sum()),
         }  # fmt: skip
         store[drop] = {"y": yt, "p": pd.DataFrame(forecasts, when), "fitted": fitted["C"]}
-        s, ci = out[f"drop_{drop:.0%}"]["scores"], out[f"drop_{drop:.0%}"]["intervals"]
         show(symbol, drop, out[f"drop_{drop:.0%}"])
 
     tag = "rehearsal_" if rehearse else ""
     Path("data/model").mkdir(exist_ok=True)
     joblib.dump({"model": model, "columns": columns["C"], "store": store},
                 f"data/model/{tag}{symbol}.joblib")  # fmt: skip
+    if not rehearse:
+        model.save(f"src/flashrisk/params/{symbol}.npz")
     save(f"{'data/model' if rehearse else 'results'}/{tag}forecast_{symbol}.json", out)
 
 

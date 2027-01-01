@@ -1,0 +1,758 @@
+{
+ "symbol": "ETHUSDT",
+ "train_minutes": 1023080,
+ "test_minutes": 887584,
+ "jumps": {
+  "shock_models": {
+   "normal": {
+    "params": [
+     0.0029449,
+     1.0258
+    ],
+    "loglik": -1.4444,
+    "k": 2
+   },
+   "merton": {
+    "params": [
+     0.0051726,
+     0.82422,
+     0.1127,
+     -0.019768,
+     1.7308
+    ],
+    "loglik": -1.3866,
+    "k": 5
+   },
+   "kou": {
+    "params": [
+     0.0083763,
+     0.79,
+     0.23579,
+     0.48594,
+     0.91375,
+     0.90856
+    ],
+    "loglik": -1.385,
+    "k": 6
+   }
+  },
+  "tails": [
+   {
+    "k": 3,
+    "observed": 0.0051879,
+    "normal": 0.0017091,
+    "merton": 0.0068798,
+    "kou": 0.0065084
+   },
+   {
+    "k": 5,
+    "observed": 0.00076284,
+    "normal": 5.384e-07,
+    "merton": 0.00063569,
+    "kou": 0.00071438
+   },
+   {
+    "k": 8,
+    "observed": 0.00019,
+    "normal": 3.0571e-15,
+    "merton": 8.5666e-06,
+    "kou": 2.6298e-05
+   },
+   {
+    "k": 12,
+    "observed": 6.08e-05,
+    "normal": 6.3042e-32,
+    "merton": 2.5846e-08,
+    "kou": 3.2204e-07
+   }
+  ],
+  "jumps_per_day": 5.6881,
+  "core": 0.85497,
+  "threshold": 3.8425,
+  "volatility_weights": [
+   0.66839,
+   0.18012,
+   0.045023,
+   0.10851
+  ],
+  "hawkes_raw_returns": {
+   "events": 4158,
+   "branching": 0.74857,
+   "half_life_minutes": [
+    4.5876,
+    91.275
+   ],
+   "children_by_scale": [
+    0.45987,
+    0.29248
+   ],
+   "gain_per_event": 1.5353,
+   "ks": 0.028312
+  },
+  "hawkes_after_volatility": {
+   "events": 4158,
+   "branching": 0.62747,
+   "half_life_minutes": [
+    1.9073,
+    3357.3
+   ],
+   "children_by_scale": [
+    0.029747,
+    0.58837
+   ],
+   "gain_per_event": 0.040992,
+   "ks": 0.026641
+  },
+  "poisson_ks": 0.055485
+ },
+ "drop_1%": {
+  "train_rate": 0.010044,
+  "scores": {
+   "gaussian": {
+    "skill": 0.14779,
+    "average_precision": 0.12729,
+    "roc_auc": 0.84655,
+    "mean_forecast": 0.011095,
+    "observed_rate": 0.013567
+   },
+   "poisson": {
+    "skill": 0.18696,
+    "average_precision": 0.12792,
+    "roc_auc": 0.85213,
+    "mean_forecast": 0.011106,
+    "observed_rate": 0.013567
+   },
+   "hawkes": {
+    "skill": 0.19212,
+    "average_precision": 0.12813,
+    "roc_auc": 0.85192,
+    "mean_forecast": 0.011643,
+    "observed_rate": 0.013567
+   },
+   "A": {
+    "skill": 0.23249,
+    "average_precision": 0.14362,
+    "roc_auc": 0.87545,
+    "mean_forecast": 0.013826,
+    "observed_rate": 0.013567
+   },
+   "B": {
+    "skill": 0.23068,
+    "average_precision": 0.14242,
+    "roc_auc": 0.87469,
+    "mean_forecast": 0.014672,
+    "observed_rate": 0.013567
+   },
+   "C": {
+    "skill": 0.23241,
+    "average_precision": 0.14212,
+    "roc_auc": 0.87632,
+    "mean_forecast": 0.01428,
+    "observed_rate": 0.013567
+   },
+   "boost A": {
+    "skill": 0.23334,
+    "average_precision": 0.14168,
+    "roc_auc": 0.87488,
+    "mean_forecast": 0.013576,
+    "observed_rate": 0.013567
+   },
+   "boost C": {
+    "skill": 0.23182,
+    "average_precision": 0.14031,
+    "roc_auc": 0.8746,
+    "mean_forecast": 0.013504,
+    "observed_rate": 0.013567
+   }
+  },
+  "intervals": {
+   "gaussian": [
+    0.10336,
+    0.18718
+   ],
+   "poisson": [
+    0.15046,
+    0.21961
+   ],
+   "hawkes": [
+    0.15657,
+    0.22362
+   ],
+   "A": [
+    0.20386,
+    0.25762
+   ],
+   "B": [
+    0.20091,
+    0.25695
+   ],
+   "C": [
+    0.20345,
+    0.25822
+   ],
+   "boost A": [
+    0.20341,
+    0.26075
+   ],
+   "boost C": [
+    0.20288,
+    0.25846
+   ],
+   "C - B": [
+    -0.00025363,
+    0.0039592
+   ],
+   "B - A": [
+    -0.0034495,
+    -0.00019264
+   ],
+   "C - A": [
+    -0.0021072,
+    0.0018408
+   ],
+   "boost C - boost A": [
+    -0.0048467,
+    0.0017946
+   ],
+   "boost C - C": [
+    -0.0048331,
+    0.0039698
+   ],
+   "hawkes - poisson": [
+    0.003262,
+    0.0073269
+   ],
+   "poisson - gaussian": [
+    0.031816,
+    0.048104
+   ],
+   "C - hawkes": [
+    0.029553,
+    0.051124
+   ]
+  },
+  "calibration": {
+   "gaussian": [
+    {
+     "from": 0,
+     "to": 0.001,
+     "forecast": 0.00031577,
+     "observed": 0.0026748,
+     "minutes": 560783
+    },
+    {
+     "from": 0.001,
+     "to": 0.003,
+     "forecast": 0.0018069,
+     "observed": 0.0094305,
+     "minutes": 97238
+    },
+    {
+     "from": 0.003,
+     "to": 0.01,
+     "forecast": 0.0057192,
+     "observed": 0.015513,
+     "minutes": 89605
+    },
+    {
+     "from": 0.01,
+     "to": 0.03,
+     "forecast": 0.017702,
+     "observed": 0.025816,
+     "minutes": 64766
+    },
+    {
+     "from": 0.03,
+     "to": 0.1,
+     "forecast": 0.055121,
+     "observed": 0.05335,
+     "minutes": 49916
+    },
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "forecast": 0.16358,
+     "observed": 0.13118,
+     "minutes": 21406
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "forecast": 0.40912,
+     "observed": 0.28217,
+     "minutes": 3870
+    }
+   ],
+   "hawkes": [
+    {
+     "from": 0,
+     "to": 0.001,
+     "forecast": 0.00048146,
+     "observed": 0.0014628,
+     "minutes": 261142
+    },
+    {
+     "from": 0.001,
+     "to": 0.003,
+     "forecast": 0.0018314,
+     "observed": 0.003428,
+     "minutes": 256129
+    },
+    {
+     "from": 0.003,
+     "to": 0.01,
+     "forecast": 0.0054669,
+     "observed": 0.010006,
+     "minutes": 198472
+    },
+    {
+     "from": 0.01,
+     "to": 0.03,
+     "forecast": 0.017173,
+     "observed": 0.023005,
+     "minutes": 96803
+    },
+    {
+     "from": 0.03,
+     "to": 0.1,
+     "forecast": 0.053701,
+     "observed": 0.056592,
+     "minutes": 54036
+    },
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "forecast": 0.16128,
+     "observed": 0.1465,
+     "minutes": 18150
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "forecast": 0.40773,
+     "observed": 0.29874,
+     "minutes": 2852
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 0.001,
+     "forecast": 0.00050193,
+     "observed": 0.00042162,
+     "minutes": 144679
+    },
+    {
+     "from": 0.001,
+     "to": 0.003,
+     "forecast": 0.001903,
+     "observed": 0.0013791,
+     "minutes": 213175
+    },
+    {
+     "from": 0.003,
+     "to": 0.01,
+     "forecast": 0.0056955,
+     "observed": 0.0049261,
+     "minutes": 269176
+    },
+    {
+     "from": 0.01,
+     "to": 0.03,
+     "forecast": 0.017169,
+     "observed": 0.016209,
+     "minutes": 163242
+    },
+    {
+     "from": 0.03,
+     "to": 0.1,
+     "forecast": 0.051923,
+     "observed": 0.052042,
+     "minutes": 76189
+    },
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "forecast": 0.15843,
+     "observed": 0.15794,
+     "minutes": 18862
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "forecast": 0.40529,
+     "observed": 0.341,
+     "minutes": 2261
+    }
+   ]
+  },
+  "coefficients": {
+   "vol_5m": 0.17992,
+   "vol_30m": 0.03294,
+   "vol_4h": -0.0046193,
+   "vol_1d": 0.098263,
+   "vol_next": 0.22489,
+   "vol_next_sq": -0.049829,
+   "season": 0.29566,
+   "range_1m": 0.066287,
+   "range_10m": 0.22459,
+   "range_60m": 0.34587,
+   "ret_1m": -0.12505,
+   "ret_10m": -0.3133,
+   "ret_60m": -0.21943,
+   "ret_1440m": -0.23477,
+   "volume_1m": 0.10833,
+   "volume_10m": -0.02353,
+   "jump_down": 0.028295,
+   "jump_up": 0.028366,
+   "depth_b1": -0.15342,
+   "depth_a1": -0.097376,
+   "depth_b5": 0.078478,
+   "depth_a5": 0.10453,
+   "depth_change": -0.051181,
+   "near_share": 0.12138,
+   "obi_1": 0.10593,
+   "obi_5": 0.032672,
+   "pressure_1m": 0.031278,
+   "turnover_1m": 0.15829,
+   "pressure_10m": 0.055304,
+   "turnover_10m": 0.051867
+  },
+  "alarm": {
+   "share_of_minutes": 0.017178,
+   "precision": 0.20371,
+   "drop_minutes_caught": 0.25793,
+   "episodes": 1057,
+   "episodes_warned_at_first_minute": 0.018921,
+   "episodes_warned_at_any_minute": 0.24598
+  },
+  "drop_minutes_in_period": 14311,
+  "drop_minutes_lost_to_bad_depth": 0.15855,
+  "minutes_lost_to_bad_depth": 0.11819
+ },
+ "drop_2%": {
+  "train_rate": 0.0014525,
+  "scores": {
+   "gaussian": {
+    "skill": 0.11742,
+    "average_precision": 0.041154,
+    "roc_auc": 0.78463,
+    "mean_forecast": 0.0012295,
+    "observed_rate": 0.0018736
+   },
+   "poisson": {
+    "skill": 0.16571,
+    "average_precision": 0.042157,
+    "roc_auc": 0.83427,
+    "mean_forecast": 0.0015432,
+    "observed_rate": 0.0018736
+   },
+   "hawkes": {
+    "skill": 0.17352,
+    "average_precision": 0.043495,
+    "roc_auc": 0.83977,
+    "mean_forecast": 0.0017272,
+    "observed_rate": 0.0018736
+   },
+   "A": {
+    "skill": 0.21701,
+    "average_precision": 0.052815,
+    "roc_auc": 0.88602,
+    "mean_forecast": 0.001906,
+    "observed_rate": 0.0018736
+   },
+   "B": {
+    "skill": 0.2044,
+    "average_precision": 0.050233,
+    "roc_auc": 0.87955,
+    "mean_forecast": 0.0022908,
+    "observed_rate": 0.0018736
+   },
+   "C": {
+    "skill": 0.21231,
+    "average_precision": 0.051264,
+    "roc_auc": 0.8843,
+    "mean_forecast": 0.002004,
+    "observed_rate": 0.0018736
+   },
+   "boost A": {
+    "skill": 0.17885,
+    "average_precision": 0.04567,
+    "roc_auc": 0.86954,
+    "mean_forecast": 0.0016637,
+    "observed_rate": 0.0018736
+   },
+   "boost C": {
+    "skill": 0.15525,
+    "average_precision": 0.038677,
+    "roc_auc": 0.85092,
+    "mean_forecast": 0.0015389,
+    "observed_rate": 0.0018736
+   }
+  },
+  "intervals": {
+   "gaussian": [
+    0.073915,
+    0.1588
+   ],
+   "poisson": [
+    0.12506,
+    0.2005
+   ],
+   "hawkes": [
+    0.1346,
+    0.20572
+   ],
+   "A": [
+    0.17697,
+    0.24882
+   ],
+   "B": [
+    0.15875,
+    0.23735
+   ],
+   "C": [
+    0.17116,
+    0.24305
+   ],
+   "boost A": [
+    0.13221,
+    0.21657
+   ],
+   "boost C": [
+    0.11394,
+    0.18988
+   ],
+   "C - B": [
+    0.0031168,
+    0.014224
+   ],
+   "B - A": [
+    -0.020703,
+    -0.0067071
+   ],
+   "C - A": [
+    -0.01014,
+    6.0434e-07
+   ],
+   "boost C - boost A": [
+    -0.035902,
+    -0.0097401
+   ],
+   "boost C - C": [
+    -0.072229,
+    -0.038434
+   ],
+   "hawkes - poisson": [
+    0.003044,
+    0.012479
+   ],
+   "poisson - gaussian": [
+    0.037365,
+    0.05843
+   ],
+   "C - hawkes": [
+    0.020438,
+    0.054415
+   ]
+  },
+  "calibration": {
+   "gaussian": [
+    {
+     "from": 0,
+     "to": 0.001,
+     "forecast": 0.00026465,
+     "observed": 0.00085572,
+     "minutes": 835555
+    },
+    {
+     "from": 0.001,
+     "to": 0.003,
+     "forecast": 0.0017511,
+     "observed": 0.0077465,
+     "minutes": 22978
+    },
+    {
+     "from": 0.003,
+     "to": 0.01,
+     "forecast": 0.0055228,
+     "observed": 0.014574,
+     "minutes": 14958
+    },
+    {
+     "from": 0.01,
+     "to": 0.03,
+     "forecast": 0.017282,
+     "observed": 0.021277,
+     "minutes": 7802
+    },
+    {
+     "from": 0.03,
+     "to": 0.1,
+     "forecast": 0.054696,
+     "observed": 0.046315,
+     "minutes": 4491
+    },
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "forecast": 0.15973,
+     "observed": 0.079553,
+     "minutes": 1521
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "forecast": 0.44389,
+     "observed": 0.2043,
+     "minutes": 279
+    }
+   ],
+   "hawkes": [
+    {
+     "from": 0,
+     "to": 0.001,
+     "forecast": 0.00038527,
+     "observed": 0.00055197,
+     "minutes": 664888
+    },
+    {
+     "from": 0.001,
+     "to": 0.003,
+     "forecast": 0.0016715,
+     "observed": 0.0018284,
+     "minutes": 155326
+    },
+    {
+     "from": 0.003,
+     "to": 0.01,
+     "forecast": 0.0050834,
+     "observed": 0.007453,
+     "minutes": 47900
+    },
+    {
+     "from": 0.01,
+     "to": 0.03,
+     "forecast": 0.016473,
+     "observed": 0.020035,
+     "minutes": 13027
+    },
+    {
+     "from": 0.03,
+     "to": 0.1,
+     "forecast": 0.052475,
+     "observed": 0.046812,
+     "minutes": 4956
+    },
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "forecast": 0.15952,
+     "observed": 0.092116,
+     "minutes": 1281
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "forecast": 0.46007,
+     "observed": 0.21359,
+     "minutes": 206
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 0.001,
+     "forecast": 0.00029606,
+     "observed": 0.00040715,
+     "minutes": 633667
+    },
+    {
+     "from": 0.001,
+     "to": 0.003,
+     "forecast": 0.0017238,
+     "observed": 0.0017276,
+     "minutes": 146444
+    },
+    {
+     "from": 0.003,
+     "to": 0.01,
+     "forecast": 0.0052867,
+     "observed": 0.0035708,
+     "minutes": 75054
+    },
+    {
+     "from": 0.01,
+     "to": 0.03,
+     "forecast": 0.016453,
+     "observed": 0.01629,
+     "minutes": 24003
+    },
+    {
+     "from": 0.03,
+     "to": 0.1,
+     "forecast": 0.049508,
+     "observed": 0.047225,
+     "minutes": 7369
+    },
+    {
+     "from": 0.1,
+     "to": 0.3,
+     "forecast": 0.15039,
+     "observed": 0.1298,
+     "minutes": 963
+    },
+    {
+     "from": 0.3,
+     "to": 1,
+     "forecast": 0.44422,
+     "observed": 0.2381,
+     "minutes": 84
+    }
+   ]
+  },
+  "coefficients": {
+   "vol_5m": 0.037482,
+   "vol_30m": 0.17114,
+   "vol_4h": 0.007643,
+   "vol_1d": 0.030527,
+   "vol_next": 0.19485,
+   "vol_next_sq": -0.020483,
+   "season": 0.26999,
+   "range_1m": 0.12319,
+   "range_10m": 0.11829,
+   "range_60m": 0.37986,
+   "ret_1m": -0.11783,
+   "ret_10m": -0.33893,
+   "ret_60m": -0.31619,
+   "ret_1440m": -0.22475,
+   "volume_1m": 0.14875,
+   "volume_10m": 0.054518,
+   "jump_down": 0.0774,
+   "jump_up": 0.068017,
+   "depth_b1": 0.013431,
+   "depth_a1": -0.061472,
+   "depth_b5": -0.081886,
+   "depth_a5": 0.047886,
+   "depth_change": -0.036615,
+   "near_share": 0.1134,
+   "obi_1": 0.07929,
+   "obi_5": 0.02222,
+   "pressure_1m": 0.0081806,
+   "turnover_1m": 0.19797,
+   "pressure_10m": 0.039414,
+   "turnover_10m": 0.12301
+  },
+  "alarm": {
+   "share_of_minutes": 0.015942,
+   "precision": 0.046007,
+   "drop_minutes_caught": 0.39146,
+   "episodes": 195,
+   "episodes_warned_at_first_minute": 0.13846,
+   "episodes_warned_at_any_minute": 0.55385
+  },
+  "drop_minutes_in_period": 1944,
+  "drop_minutes_lost_to_bad_depth": 0.14455,
+  "minutes_lost_to_bad_depth": 0.11819
+ }
+}

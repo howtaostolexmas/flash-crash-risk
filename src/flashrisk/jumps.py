@@ -47,7 +47,9 @@ class Volatility:
     @staticmethod
     def slot(index: pd.DatetimeIndex) -> tuple[np.ndarray, np.ndarray]:
         """Season cell of the minute that starts at each time."""
-        return (index.dayofweek >= 5).astype(int), (index.hour * 4 + index.minute // 15).to_numpy()
+        return (index.day_of_week >= 5).astype(int), (
+            index.hour * 4 + index.minute // 15
+        ).to_numpy()
 
     def factor(self, index: pd.DatetimeIndex) -> np.ndarray:
         return self.season[self.slot(index)]

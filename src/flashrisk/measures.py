@@ -131,3 +131,17 @@ def sweep_cost_bp(size_usd, d1, d2, d5):
         cost = cost + take * (edge_low + reach * (edge - edge_low) / 2)
         left, seen, edge_low = left - take, np.asarray(depth, float), edge
     return np.where(left > 1e-6, np.nan, cost / size)
+
+
+def market_orders(trades: pd.DataFrame, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """Arrival times in seconds and types (0 sell, 1 buy) of aggressive orders.
+
+    One large order fills at many prices and shows up as many trades. Trades on the same
+    side in the same millisecond are treated as one order. Clocks tick in milliseconds, so
+    each order gets a random position inside its own millisecond to break ties.
+    """
+    buy = (trades.side.to_numpy() > 0).astype(np.int64)
+    key = np.unique(trades.ms.to_numpy() * 2 + buy)
+    t = key // 2 + np.random.default_rng(seed).random(len(key))
+    order = np.argsort(t)
+    return t[order] / 1000, key[order] % 2
