@@ -74,4 +74,9 @@ instead of picking the ones that looked best.
 
 ## Changes after this was written
 
-None yet.
+- The forecast study ran once on the test years, exactly as planned.
+- The two crash studies, the price impact rule and the stress simulator were not part of
+  this plan. They describe what happened and were adjusted while I looked at the data. Two
+  adjustments matter. Buy and sell orders were pooled in the order-level Hawkes model,
+  because with two separate streams the placebo did not go to zero. Depth was split into
+  its usual level and the gap to it, to see which of the two drives price impact.

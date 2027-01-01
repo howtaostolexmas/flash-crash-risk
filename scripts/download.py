@@ -1,4 +1,4 @@
-"""Download all raw data used in the study (about 4 GB) into data/raw."""
+"""Download all raw data used in the study (about 2.5 GB) into data/raw."""
 
 from datetime import date
 from pathlib import Path
